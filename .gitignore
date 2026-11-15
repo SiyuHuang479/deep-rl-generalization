@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints
+*.zip
+*.pt
+*.pth
+*.ckpt
+
+# Training outputs
+results/models/*
+results/logs/*
+results/evaluations/*
+
+# TensorBoard
+events.out.tfevents.*
+
+# Keep directory structure
+!results/models/.gitkeep
+!results/logs/.gitkeep
+!results/evaluations/.gitkeep

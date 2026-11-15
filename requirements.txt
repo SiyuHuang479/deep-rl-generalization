@@ -1,0 +1,9 @@
+highway-env
+gymnasium
+stable-baselines3
+torch
+numpy
+pandas
+matplotlib
+tensorboard
+pytest
