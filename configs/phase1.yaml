@@ -1,44 +1,53 @@
+
+# ---------------------------------------------------------
+# Phase 1: Cross-Factor Generalization
+# ---------------------------------------------------------
+# Investigate whether randomization in one traffic dimension
+# improves generalization to changes in another dimension.
+
 experiments:
+
+  # Control group: no traffic randomization.
   fixed:
     densities:
-    - medium
+      - medium
     styles:
-    - normal
+      - normal
+
+  # Randomize traffic density while keeping style fixed.
   density_only:
     densities:
-    - low
-    - medium
-    - high
+      - low
+      - medium
+      - high
     styles:
-    - normal
+      - normal
+
+  # Randomize driving style while keeping density fixed.
   style_only:
     densities:
-    - medium
+      - medium
     styles:
-    - conservative
-    - normal
-    - aggressive
+      - conservative
+      - normal
+      - aggressive
+
+  # Randomize both traffic dimensions.
+  # This model can also serve as the Phase 2 uniform agent.
   joint:
     densities:
-    - low
-    - medium
-    - high
+      - low
+      - medium
+      - high
     styles:
-    - conservative
-    - normal
-    - aggressive
-evaluation:
-  densities:
-  - low
-  - medium
-  - high
-  - very_high
-  styles:
-  - conservative
-  - normal
-  - aggressive
-  - very_aggressive
+      - conservative
+      - normal
+      - aggressive
+
+# Independent training runs.
 seeds:
-- 0
-- 1
-- 2
+  - 0
+  - 1
+
+# Evaluation scenarios and episode counts are defined
+# centrally in configs/base.yaml.
