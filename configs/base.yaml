@@ -1,0 +1,38 @@
+env_id: highway-v0
+training:
+  total_timesteps: 100000
+  n_steps: 1024
+  batch_size: 64
+  learning_rate: 0.0003
+  gamma: 0.99
+  seed: 42
+  eval_freq: 20000
+  eval_episodes: 5
+  device: cpu
+scenario:
+  density: medium
+  style: normal
+  duration: 40
+  lanes_count: 4
+  observation_vehicles: 8
+  controlled_vehicles: 1
+  vehicles_count:
+    low: 15
+    medium: 30
+    high: 45
+  styles:
+    conservative:
+      target_speed: 23.0
+      time_wanted: 2.5
+      distance_wanted: 8.0
+      politeness: 0.5
+    normal:
+      target_speed: 30.0
+      time_wanted: 1.5
+      distance_wanted: 5.0
+      politeness: 0.0
+    aggressive:
+      target_speed: 37.0
+      time_wanted: 0.8
+      distance_wanted: 2.0
+      politeness: -0.2

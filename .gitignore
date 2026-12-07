@@ -37,3 +37,7 @@ events.out.tfevents.*
 !results/models/.gitkeep
 !results/logs/.gitkeep
 !results/evaluations/.gitkeep
+
+# Experiment artifacts
+*.log
+*.npy
