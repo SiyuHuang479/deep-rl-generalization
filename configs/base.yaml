@@ -54,19 +54,19 @@ scenario:
       politeness: 0.5
 
     normal:
-      target_speed: 30.0
+      target_speed: 26.0
       time_wanted: 1.5
       distance_wanted: 5.0
       politeness: 0.0
 
     aggressive:
-      target_speed: 37.0
+      target_speed: 28.0
       time_wanted: 0.8
       distance_wanted: 2.0
       politeness: 0.0
 
     very_aggressive:
-      target_speed: 40.0
+      target_speed: 30.0
       time_wanted: 0.6
       distance_wanted: 1.5
       politeness: 0.0
