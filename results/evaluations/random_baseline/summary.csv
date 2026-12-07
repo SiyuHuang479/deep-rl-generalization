@@ -1,0 +1,2 @@
+num_episodes,average_episode_reward,std_episode_reward,collision_rate,collision_free_completion_rate,average_speed,average_episode_length
+100,10.151360035303837,6.402844033535658,0.93,0.07,23.90661775773424,13.36
