@@ -1,57 +1,75 @@
+
+# ---------------------------------------------------------
+# Phase 2: Scenario Sampling Strategies
+# ---------------------------------------------------------
+# Compare different scenario selection strategies under
+# the same training scenario pool and interaction budget.
+
 strategies:
-- uniform
-- adaptive
-- curriculum
+  - uniform
+  - adaptive
+  - curriculum
+
+# Shared training pool: 3 densities x 3 styles = 9 scenarios.
 training_scenarios:
   densities:
-  - low
-  - medium
-  - high
+    - low
+    - medium
+    - high
   styles:
-  - conservative
-  - normal
-  - aggressive
-evaluation:
-  densities:
-  - low
-  - medium
-  - high
-  - very_high
-  styles:
-  - conservative
-  - normal
-  - aggressive
-  - very_aggressive
+    - conservative
+    - normal
+    - aggressive
+
+# Independent training runs.
 seeds:
-- 0
-- 1
-- 2
+  - 0
+  - 1
+
+# ---------------------------------------------------------
+# Adaptive Sampling
+# ---------------------------------------------------------
+# Prioritize scenarios with lower estimated episode returns.
 adaptive:
   temperature: 1.0
   minimum_probability: 0.03
   ema_alpha: 0.2
+
+# ---------------------------------------------------------
+# Curriculum Sampling
+# ---------------------------------------------------------
+# Gradually expand the available training scenario pool.
 curriculum:
   stages:
-  - fraction: 0.33
-    densities:
-    - low
-    styles:
-    - conservative
-    - normal
-  - fraction: 0.67
-    densities:
-    - low
-    - medium
-    styles:
-    - conservative
-    - normal
-    - aggressive
-  - fraction: 1.0
-    densities:
-    - low
-    - medium
-    - high
-    styles:
-    - conservative
-    - normal
-    - aggressive
+
+    # First 33%: start with simpler traffic conditions.
+    - fraction: 0.33
+      densities:
+        - low
+      styles:
+        - conservative
+        - normal
+
+    # Next 34%: introduce medium density and aggressive style.
+    - fraction: 0.67
+      densities:
+        - low
+        - medium
+      styles:
+        - conservative
+        - normal
+        - aggressive
+
+    # Final 33%: use the complete training scenario pool.
+    - fraction: 1.0
+      densities:
+        - low
+        - medium
+        - high
+      styles:
+        - conservative
+        - normal
+        - aggressive
+
+# Evaluation scenarios and episode counts are defined
+# centrally in configs/base.yaml.
