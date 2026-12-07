@@ -2,8 +2,6 @@
 import gymnasium as gym
 import highway_env  # noqa: F401; registers highway-v0
 from highway_env.vehicle.behavior import IDMVehicle
-from src.sampling import Scenario
-from src.environments.factory import make_env as make_base_env
 
 
 def make_env(config, scenario=None, sampler=None, render_mode=None):
@@ -14,11 +12,13 @@ def make_env(config, scenario=None, sampler=None, render_mode=None):
         "observation": {"type": "Kinematics", "vehicles_count": int(settings["observation_vehicles"])},
         "action": {"type": "DiscreteMetaAction"},
         "vehicles_count": int(settings["vehicles_count"]["medium"]),
+        "vehicles_density": float(settings["vehicles_density"]["medium"]),
         "lanes_count": int(settings["lanes_count"]),
         "duration": int(settings["duration"]),
         "controlled_vehicles": int(settings["controlled_vehicles"]),
     }
-    env = make_base_env(config=initial_config, render_mode=render_mode, env_id=config["env_id"],)
+    initial_config["other_vehicles_type"] = "highway_env.vehicle.behavior.IDMVehicle"
+    env = gym.make(config["env_id"], config=initial_config, render_mode=render_mode)
     return TrafficScenarioWrapper(env, config["scenario"], scenario=scenario, sampler=sampler)
 
 
@@ -43,6 +43,7 @@ class TrafficScenarioWrapper(gym.Wrapper):
         # Update the underlying HighwayEnv configuration BEFORE rebuilding the road.
         self.unwrapped.configure({
             "vehicles_count": int(self.settings["vehicles_count"][chosen.density]),
+            "vehicles_density": float(self.settings["vehicles_density"][chosen.density]),
             "lanes_count": int(self.settings["lanes_count"]),
             "duration": int(self.settings["duration"]),
             "controlled_vehicles": int(self.settings["controlled_vehicles"]),
@@ -78,13 +79,15 @@ class TrafficScenarioWrapper(gym.Wrapper):
         info["ego_speed"] = float(ego.speed)
         if terminated or truncated:
             info["episode_summary"] = {
-                "return": self.episode_return,
+                "total_reward": self.episode_return,
                 "steps": self.episode_steps,
-                "collision": bool(ego.crashed),
-                "mean_speed": self.episode_speed_sum / max(1, self.episode_steps),
+                "crashed": bool(ego.crashed),
+                "completed": not ego.crashed and self.unwrapped.time >= self.settings["duration"] - 1e-6,
+                "average_speed": self.episode_speed_sum / max(1, self.episode_steps),
                 "density": self.current_scenario.density,
                 "style": self.current_scenario.style,
             }
+            info.update(info["episode_summary"])
             if self.sampler:
-                self.sampler.update(self.current_scenario, self.episode_return)
+                self.sampler.update(self.current_scenario, self.episode_return, self.episode_steps)
         return obs, reward, terminated, truncated, info

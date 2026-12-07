@@ -28,3 +28,38 @@ def test_density_changes_vehicle_count():
         assert env.unwrapped.config["vehicles_count"] == 45
     finally:
         env.close()
+
+def test_density_changes_local_traffic():
+    config = yaml.safe_load(Path("configs/base.yaml").read_text())
+    nearby_counts = []
+
+    for density in ["low", "medium", "high", "very_high"]:
+        env = make_env(
+            config,
+            scenario=Scenario(density, "normal")
+        )
+
+        try:
+            counts = []
+
+            for seed in range(42, 47):
+                env.reset(seed=seed)
+                ego = env.unwrapped.vehicle
+
+                nearby = [
+                    v for v in env.unwrapped.road.vehicles
+                    if v is not ego
+                    and abs(v.position[0] - ego.position[0]) <= 100
+                ]
+
+                counts.append(len(nearby))
+
+            nearby_counts.append(sum(counts) / len(counts))
+
+        finally:
+            env.close()
+
+    assert all(
+        a < b
+        for a, b in zip(nearby_counts, nearby_counts[1:])
+    ), nearby_counts

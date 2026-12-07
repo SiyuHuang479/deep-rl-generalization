@@ -25,7 +25,7 @@ def test_curriculum_expands():
         {"fraction": 0.5, "densities": ["low"], "styles": ["normal"]},
         {"fraction": 1.0, "densities": ["low", "high"], "styles": ["normal"]},
     ]}
-    sampler = ScenarioSampler(choices, "curriculum", curriculum=stages, estimated_episodes=10)
+    sampler = ScenarioSampler(choices, "curriculum", curriculum=stages, total_timesteps=10)
     assert np.allclose(sampler.probabilities(), [1, 0])
     for _ in range(5):
         sampler.update(choices[0], 1)

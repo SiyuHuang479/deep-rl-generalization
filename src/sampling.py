@@ -15,7 +15,7 @@ def scenarios(densities, styles):
 
 class ScenarioSampler:
     def __init__(self, choices, strategy="uniform", seed=0, adaptive=None, curriculum=None,
-                 estimated_episodes=1000):
+                 total_timesteps=100000):
         if not choices:
             raise ValueError("At least one training scenario is required")
         if strategy not in {"uniform", "adaptive", "curriculum"}:
@@ -25,7 +25,8 @@ class ScenarioSampler:
         self.rng = np.random.default_rng(seed)
         self.adaptive = adaptive or {}
         self.curriculum = curriculum or {}
-        self.estimated_episodes = max(1, int(estimated_episodes))
+        self.total_timesteps = max(1, int(total_timesteps))
+        self.timesteps = 0
         self.episodes = 0
         self.returns = {s: None for s in choices}
 
@@ -34,7 +35,7 @@ class ScenarioSampler:
         if self.strategy == "uniform":
             return np.ones(n) / n
         if self.strategy == "curriculum":
-            fraction = self.episodes / self.estimated_episodes
+            fraction = self.timesteps / self.total_timesteps
             stages = self.curriculum.get("stages", [])
             stage = next((s for s in stages if fraction < s["fraction"]), stages[-1] if stages else None)
             if stage is None:
@@ -62,7 +63,7 @@ class ScenarioSampler:
     def sample(self):
         return self.choices[int(self.rng.choice(len(self.choices), p=self.probabilities()))]
 
-    def update(self, scenario, episode_return):
+    def update(self, scenario, episode_return, steps=1):
         if scenario not in self.returns:
             raise ValueError("Unknown scenario")
         alpha = float(self.adaptive.get("ema_alpha", 0.2))
@@ -70,3 +71,4 @@ class ScenarioSampler:
         self.returns[scenario] = float(episode_return) if previous is None else (
             (1 - alpha) * previous + alpha * float(episode_return))
         self.episodes += 1
+        self.timesteps += steps

@@ -5,6 +5,7 @@ import yaml
 from src.sampling import scenarios, ScenarioSampler
 from src.train import train_agent
 from src.evaluate import evaluate_agent
+from src.metrics import save_results
 
 
 def main():
@@ -12,6 +13,7 @@ def main():
     p.add_argument("--experiment", choices=["fixed", "density_only", "style_only", "joint"], required=True)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--timesteps", type=int, default=None)
+    p.add_argument("--episodes", type=int)
     args = p.parse_args()
     config = yaml.safe_load(Path("configs/base.yaml").read_text())
     phase = yaml.safe_load(Path("configs/phase1.yaml").read_text())
@@ -22,8 +24,11 @@ def main():
     test_scenarios = scenarios(phase["evaluation"]["densities"], phase["evaluation"]["styles"])
     sampler = ScenarioSampler(train_scenarios, seed=args.seed)
     out = Path("results/phase1") / args.experiment / f"seed_{args.seed}"
-    model = train_agent(config, sampler, test_scenarios, out, seed=args.seed)
-    evaluate_agent(model, config, test_scenarios, episodes=10).to_csv(out / "final_eval.csv", index=False)
+    model = train_agent(config, sampler, out, seed=args.seed)
+    df = evaluate_agent(model, config, test_scenarios,
+                        args.episodes or config["evaluation"]["episodes"],
+                        config["evaluation"]["seed"], train_scenarios)
+    print(save_results(df, out).to_string(index=False))
 
 
 if __name__ == "__main__":
