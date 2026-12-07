@@ -1,12 +1,16 @@
+
 env_id: highway-v0
 
+# ---------------------------------------------------------
+# PPO Training Configuration
+# ---------------------------------------------------------
 training:
   total_timesteps: 100000
   n_steps: 1024
   batch_size: 64
   learning_rate: 0.0003
   gamma: 0.99
-  seed: 42
+  seed: 0
   eval_freq: 20000
   eval_episodes: 5
   device: cpu
@@ -16,6 +20,9 @@ training:
   ent_coef: 0.0
   checkpoint_freq: 10000
 
+# ---------------------------------------------------------
+# Traffic Environment Configuration
+# ---------------------------------------------------------
 scenario:
   density: medium
   style: normal
@@ -24,18 +31,21 @@ scenario:
   observation_vehicles: 8
   controlled_vehicles: 1
 
+  # Number of background vehicles at each density level.
   vehicles_count:
     low: 15
     medium: 30
     high: 45
     very_high: 60
 
+  # Controls the initial spacing between vehicles.
   vehicles_density:
     low: 0.5
     medium: 1.0
     high: 1.5
     very_high: 2.0
 
+  # IDM and MOBIL parameters for background vehicles.
   styles:
     conservative:
       target_speed: 23.0
@@ -61,36 +71,44 @@ scenario:
       distance_wanted: 1.5
       politeness: 0.0
 
+# ---------------------------------------------------------
+# Shared Evaluation Configuration
+# ---------------------------------------------------------
 evaluation:
-  episodes: 10
+  episodes: 30
   baseline_episodes: 100
+
+  # Evaluation seeds are separate from training seeds.
   seed: 10000
 
+  # Eight representative evaluation scenarios shared
+  # by all Phase 1 and Phase 2 experiments.
   scenarios:
-    # Reference scenario
+
+    # Reference scenario.
     - density: medium
       style: normal
 
-    # Phase 1a: cross-style generalization
+    # Cross-style generalization.
     - density: medium
       style: conservative
     - density: medium
       style: aggressive
 
-    # Phase 1b: cross-density generalization
+    # Cross-density generalization.
     - density: low
       style: normal
     - density: high
       style: normal
 
-    # OOD: unseen density
+    # OOD: unseen density.
     - density: very_high
       style: normal
 
-    # OOD: unseen driving style
+    # OOD: unseen driving style.
     - density: medium
       style: very_aggressive
 
-    # OOD: both dimensions unseen
+    # OOD: both traffic dimensions are unseen.
     - density: very_high
       style: very_aggressive
