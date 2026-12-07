@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 import yaml
-from src.sampling import scenarios, ScenarioSampler
+from src.sampling import Scenario, scenarios, ScenarioSampler
 from src.train import train_agent
 from src.evaluate import evaluate_agent
 from src.metrics import save_results
@@ -21,7 +21,16 @@ def main():
         config["training"]["total_timesteps"] = args.timesteps
     train_cfg = phase["experiments"][args.experiment]
     train_scenarios = scenarios(train_cfg["densities"], train_cfg["styles"])
-    test_scenarios = scenarios(phase["evaluation"]["densities"], phase["evaluation"]["styles"])
+    # Load the shared evaluation scenarios from base.yaml.
+    # All experimental groups must use identical test scenarios
+    # to ensure fair and consistent comparisons.
+    test_scenarios = [
+        Scenario(
+            density=item["density"],
+            style=item["style"],
+        )
+        for item in config["evaluation"]["scenarios"]
+    ]
     sampler = ScenarioSampler(train_scenarios, seed=args.seed)
     out = Path("results/phase1") / args.experiment / f"seed_{args.seed}"
     model = train_agent(config, sampler, out, seed=args.seed)
