@@ -1,4 +1,5 @@
 env_id: highway-v0
+
 training:
   total_timesteps: 100000
   n_steps: 1024
@@ -14,6 +15,7 @@ training:
   clip_range: 0.2
   ent_coef: 0.0
   checkpoint_freq: 10000
+
 scenario:
   density: medium
   style: normal
@@ -21,38 +23,74 @@ scenario:
   lanes_count: 4
   observation_vehicles: 8
   controlled_vehicles: 1
+
   vehicles_count:
     low: 15
     medium: 30
     high: 45
     very_high: 60
+
   vehicles_density:
     low: 0.5
     medium: 1.0
     high: 1.5
     very_high: 2.0
+
   styles:
     conservative:
       target_speed: 23.0
       time_wanted: 2.5
       distance_wanted: 8.0
       politeness: 0.5
+
     normal:
       target_speed: 30.0
       time_wanted: 1.5
       distance_wanted: 5.0
       politeness: 0.0
+
     aggressive:
       target_speed: 37.0
       time_wanted: 0.8
       distance_wanted: 2.0
       politeness: 0.0
+
     very_aggressive:
       target_speed: 40.0
       time_wanted: 0.6
       distance_wanted: 1.5
       politeness: 0.0
+
 evaluation:
   episodes: 10
   baseline_episodes: 100
   seed: 10000
+
+  scenarios:
+    # Reference scenario
+    - density: medium
+      style: normal
+
+    # Phase 1a: cross-style generalization
+    - density: medium
+      style: conservative
+    - density: medium
+      style: aggressive
+
+    # Phase 1b: cross-density generalization
+    - density: low
+      style: normal
+    - density: high
+      style: normal
+
+    # OOD: unseen density
+    - density: very_high
+      style: normal
+
+    # OOD: unseen driving style
+    - density: medium
+      style: very_aggressive
+
+    # OOD: both dimensions unseen
+    - density: very_high
+      style: very_aggressive
