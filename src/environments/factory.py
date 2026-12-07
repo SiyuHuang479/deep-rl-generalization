@@ -10,6 +10,7 @@ traffic density and driving styles.
 """
 
 import gymnasium as gym
+from copy import deepcopy
 import highway_env  # noqa: F401 - registers HighwayEnv environments
 
 
@@ -31,6 +32,7 @@ BASELINE_CONFIG = {
 def make_env(
     config: dict | None = None,
     render_mode: str | None = None,
+    env_id: str = "highway-v0",
 ) -> gym.Env:
     """
     Create a HighwayEnv environment.
@@ -43,13 +45,13 @@ def make_env(
         A Gymnasium-compatible HighwayEnv environment.
     """
 
-    env_config = BASELINE_CONFIG.copy()
+    env_config = deepcopy(BASELINE_CONFIG)
 
     if config is not None:
         env_config.update(config)
 
     env = gym.make(
-        "highway-v0",
+        env_id,
         config=env_config,
         render_mode=render_mode,
     )

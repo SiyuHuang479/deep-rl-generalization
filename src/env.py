@@ -3,6 +3,7 @@ import gymnasium as gym
 import highway_env  # noqa: F401; registers highway-v0
 from highway_env.vehicle.behavior import IDMVehicle
 from src.sampling import Scenario
+from src.environments.factory import make_env as make_base_env
 
 
 def make_env(config, scenario=None, sampler=None, render_mode=None):
@@ -17,7 +18,7 @@ def make_env(config, scenario=None, sampler=None, render_mode=None):
         "duration": int(settings["duration"]),
         "controlled_vehicles": int(settings["controlled_vehicles"]),
     }
-    env = gym.make(config["env_id"], config=initial_config, render_mode=render_mode)
+    env = make_base_env(config=initial_config, render_mode=render_mode, env_id=config["env_id"],)
     return TrafficScenarioWrapper(env, config["scenario"], scenario=scenario, sampler=sampler)
 
 
