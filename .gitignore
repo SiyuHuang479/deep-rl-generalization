@@ -26,9 +26,9 @@ venv/
 *.ckpt
 
 # Training outputs
-results/models/*
-results/logs/*
-results/evaluations/*
+#results/models/*
+#results/logs/*
+#results/evaluations/*
 
 # TensorBoard
 events.out.tfevents.*
