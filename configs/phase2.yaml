@@ -1,0 +1,57 @@
+strategies:
+- uniform
+- adaptive
+- curriculum
+training_scenarios:
+  densities:
+  - low
+  - medium
+  - high
+  styles:
+  - conservative
+  - normal
+  - aggressive
+evaluation:
+  densities:
+  - low
+  - medium
+  - high
+  - very_high
+  styles:
+  - conservative
+  - normal
+  - aggressive
+  - very_aggressive
+seeds:
+- 0
+- 1
+- 2
+adaptive:
+  temperature: 1.0
+  minimum_probability: 0.03
+  ema_alpha: 0.2
+curriculum:
+  stages:
+  - fraction: 0.33
+    densities:
+    - low
+    styles:
+    - conservative
+    - normal
+  - fraction: 0.67
+    densities:
+    - low
+    - medium
+    styles:
+    - conservative
+    - normal
+    - aggressive
+  - fraction: 1.0
+    densities:
+    - low
+    - medium
+    - high
+    styles:
+    - conservative
+    - normal
+    - aggressive

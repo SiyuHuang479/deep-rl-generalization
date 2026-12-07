@@ -1,0 +1,44 @@
+experiments:
+  fixed:
+    densities:
+    - medium
+    styles:
+    - normal
+  density_only:
+    densities:
+    - low
+    - medium
+    - high
+    styles:
+    - normal
+  style_only:
+    densities:
+    - medium
+    styles:
+    - conservative
+    - normal
+    - aggressive
+  joint:
+    densities:
+    - low
+    - medium
+    - high
+    styles:
+    - conservative
+    - normal
+    - aggressive
+evaluation:
+  densities:
+  - low
+  - medium
+  - high
+  - very_high
+  styles:
+  - conservative
+  - normal
+  - aggressive
+  - very_aggressive
+seeds:
+- 0
+- 1
+- 2
