@@ -1,0 +1,197 @@
+{
+  "model": "/h/460/ruthzhang/deep-rl-generalization/results/phase1/joint/seed_0/checkpoints/rl_model_60000_steps.zip",
+  "model_sha256": "da24444e90c64b7a555fd698c17d21eb328fe415de03f913156cdb4ba1d8be28",
+  "config": {
+    "env_id": "highway-v0",
+    "training": {
+      "total_timesteps": 100000,
+      "n_steps": 1024,
+      "batch_size": 64,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "seed": 0,
+      "eval_freq": 20000,
+      "eval_episodes": 5,
+      "device": "cpu",
+      "n_epochs": 10,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "checkpoint_freq": 10000
+    },
+    "scenario": {
+      "density": "medium",
+      "style": "normal",
+      "duration": 40,
+      "lanes_count": 4,
+      "observation_vehicles": 8,
+      "controlled_vehicles": 1,
+      "vehicles_count": {
+        "low": 15,
+        "medium": 30,
+        "high": 45,
+        "very_high": 60
+      },
+      "vehicles_density": {
+        "low": 0.5,
+        "medium": 1.0,
+        "high": 1.5,
+        "very_high": 2.0
+      },
+      "styles": {
+        "conservative": {
+          "target_speed": 23.0,
+          "time_wanted": 2.5,
+          "distance_wanted": 8.0,
+          "politeness": 0.5
+        },
+        "normal": {
+          "target_speed": 26.0,
+          "time_wanted": 1.5,
+          "distance_wanted": 5.0,
+          "politeness": 0.0
+        },
+        "aggressive": {
+          "target_speed": 28.0,
+          "time_wanted": 0.8,
+          "distance_wanted": 2.0,
+          "politeness": 0.0
+        },
+        "very_aggressive": {
+          "target_speed": 30.0,
+          "time_wanted": 0.6,
+          "distance_wanted": 1.5,
+          "politeness": 0.0
+        }
+      }
+    },
+    "evaluation": {
+      "episodes": 30,
+      "baseline_episodes": 100,
+      "seed": 10000,
+      "scenarios": [
+        {
+          "density": "medium",
+          "style": "normal"
+        },
+        {
+          "density": "medium",
+          "style": "conservative"
+        },
+        {
+          "density": "medium",
+          "style": "aggressive"
+        },
+        {
+          "density": "low",
+          "style": "normal"
+        },
+        {
+          "density": "high",
+          "style": "normal"
+        },
+        {
+          "density": "very_high",
+          "style": "normal"
+        },
+        {
+          "density": "medium",
+          "style": "very_aggressive"
+        },
+        {
+          "density": "very_high",
+          "style": "very_aggressive"
+        }
+      ]
+    }
+  },
+  "training_scenarios": [
+    {
+      "density": "low",
+      "style": "conservative"
+    },
+    {
+      "density": "low",
+      "style": "normal"
+    },
+    {
+      "density": "low",
+      "style": "aggressive"
+    },
+    {
+      "density": "medium",
+      "style": "conservative"
+    },
+    {
+      "density": "medium",
+      "style": "normal"
+    },
+    {
+      "density": "medium",
+      "style": "aggressive"
+    },
+    {
+      "density": "high",
+      "style": "conservative"
+    },
+    {
+      "density": "high",
+      "style": "normal"
+    },
+    {
+      "density": "high",
+      "style": "aggressive"
+    }
+  ],
+  "scenarios": [
+    {
+      "density": "low",
+      "style": "conservative"
+    },
+    {
+      "density": "low",
+      "style": "normal"
+    },
+    {
+      "density": "low",
+      "style": "aggressive"
+    },
+    {
+      "density": "medium",
+      "style": "conservative"
+    },
+    {
+      "density": "medium",
+      "style": "normal"
+    },
+    {
+      "density": "medium",
+      "style": "aggressive"
+    },
+    {
+      "density": "high",
+      "style": "conservative"
+    },
+    {
+      "density": "high",
+      "style": "normal"
+    },
+    {
+      "density": "high",
+      "style": "aggressive"
+    }
+  ],
+  "seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009
+  ],
+  "deterministic": true
+}
