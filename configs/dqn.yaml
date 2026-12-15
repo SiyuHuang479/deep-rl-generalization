@@ -1,0 +1,20 @@
+# Vanilla SB3 DQN; initial settings, not a tuned optimum.
+# Match Fixed PPO's actual 98 complete 1,024-step rollouts.
+training:
+  total_timesteps: 100352
+  learning_rate: 0.0001
+  buffer_size: 100000
+  learning_starts: 1000
+  batch_size: 64
+  gamma: 0.99
+  train_freq: 4
+  gradient_steps: 1
+  target_update_interval: 1000
+  tau: 1.0
+  exploration_fraction: 0.3
+  exploration_initial_eps: 1.0
+  exploration_final_eps: 0.05
+  max_grad_norm: 10.0
+  net_arch: [64, 64]
+  device: cpu
+  checkpoint_freq: 10000
