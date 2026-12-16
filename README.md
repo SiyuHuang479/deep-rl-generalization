@@ -166,11 +166,9 @@ The short training run demonstrates the pipeline; it does not reproduce the form
 
 The demo loads scenario settings from the selected run's `metadata.json` and policy weights from `ppo_model.zip`. Retraining with different software versions can produce different results.
 
-## Historical Outputs
+## Legacy Outputs
 
-The following paths are development artifacts, separate from the formal results:
+These outputs are retained from earlier development runs and are not used in the final experiment comparisons.
 
 - `results/evaluations/random_baseline/`: earlier random-policy evaluation, superseded by `results/baseline/random/`.
 - `results/logs/ppo_baseline/`: earlier PPO pilot training log.
-
-Use `results/baseline/`, `results/phase1/` and `results/phase2/` for the current experiment comparisons.
