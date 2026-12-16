@@ -25,6 +25,12 @@ venv/
 *.pth
 *.ckpt
 
+# Final Phase 2 PPO policies supplied for the demo
+!results/phase2/adaptive/seed_0/ppo_model.zip
+!results/phase2/adaptive/seed_1/ppo_model.zip
+!results/phase2/curriculum/seed_0/ppo_model.zip
+!results/phase2/curriculum/seed_1/ppo_model.zip
+
 # Training outputs
 #results/models/*
 #results/logs/*
